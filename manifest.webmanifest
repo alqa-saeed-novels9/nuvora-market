@@ -1,12 +1,13 @@
 {
   "name": "Nuvora Market",
   "short_name": "Nuvora",
-  "description": "Nuvora Market business platform",
+  "description": "All-in-one business workspace",
   "start_url": "./Nuvora_Market_App.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#080b22",
-  "theme_color": "#080b22",
+  "orientation": "portrait",
+  "background_color": "#f4f5f9",
+  "theme_color": "#101827",
   "icons": [
     {
       "src": "./nuvora-icon-192.png",
@@ -18,7 +19,7 @@
       "src": "./nuvora-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
