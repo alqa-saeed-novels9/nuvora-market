@@ -530,4 +530,94 @@ if(restoreInput){
 </script>
 <!-- NUVORA MOBILE CLICK/NAV REPAIR END -->
 
+
+<!-- NUVORA ALWAYS-VISIBLE BACK ARROW PATCH -->
+<style>
+  .workspace-backbar {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: sticky !important;
+    top: 72px !important;
+    z-index: 1000 !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 2px 12px !important;
+    margin: 0 !important;
+    background: var(--bg, #fff) !important;
+    pointer-events: auto !important;
+  }
+  #workspaceBack {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid var(--line, #ddd) !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: var(--ink, #222) !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+</style>
+<script>
+(function () {
+  function installBackArrow() {
+    var main = document.querySelector('main');
+    if (!main) return;
+    var bar = main.querySelector('.workspace-backbar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'workspace-backbar';
+      main.insertBefore(bar, main.firstChild);
+    }
+    var btn = bar.querySelector('#workspaceBack');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'workspaceBack';
+      btn.setAttribute('aria-label', 'Back to Dashboard');
+      btn.textContent = '←';
+      bar.appendChild(btn);
+    }
+    btn.style.setProperty('display', 'inline-flex', 'important');
+    btn.onclick = function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (typeof window.showPage === 'function') {
+        window.showPage('dashboard');
+      } else {
+        var dash = document.getElementById('dashboard');
+        if (dash) {
+          document.querySelectorAll('.view').forEach(function (v) {
+            v.classList.add('hidden');
+          });
+          dash.classList.remove('hidden');
+          window.scrollTo(0, 0);
+        }
+      }
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installBackArrow);
+  } else {
+    installBackArrow();
+  }
+  // App scripts may recreate the navigation bar; restore it if they do.
+  var observer = new MutationObserver(installBackArrow);
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<!-- END NUVORA ALWAYS-VISIBLE BACK ARROW PATCH -->
+
 </body></html>
